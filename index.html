@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MAJIK GAMES</title>
+<style>
+:root{--bg:#070a14;--gold:#f2cf6b;--blue:#5db7ff;--ink:#eef2ff;--dim:#9aa6cf}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at 50% -10%,#1b2a5e 0,#0a0f22 45%,#05070d 100%) fixed;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+header{text-align:center;padding:calc(18px + env(safe-area-inset-top)) 12px 6px}
+h1{margin:0;font-size:clamp(34px,9vw,64px);letter-spacing:.08em;font-weight:900;color:#fff;text-shadow:0 3px 0 #1d3a8a,0 0 24px rgba(93,183,255,.55)}
+h1 b{color:var(--gold);text-shadow:0 3px 0 #7a5a10,0 0 24px rgba(242,207,107,.55)}
+.sub{color:var(--dim);font-size:13px;letter-spacing:.22em;margin-top:4px}
+nav{display:flex;justify-content:center;gap:8px;padding:12px 10px;position:sticky;top:0;z-index:5;background:linear-gradient(#070a14,rgba(7,10,20,.85))}
+nav button{flex:0 1 150px;min-height:44px;border-radius:12px;border:2px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#c9d3f5;font-weight:900;letter-spacing:.12em;font-size:13px}
+nav button.on{background:linear-gradient(#ffd966,#d09a1c);color:#2a1a00;border-color:#fff3c4;box-shadow:0 0 18px rgba(242,207,107,.5)}
+main{max-width:980px;margin:0 auto;padding:6px 14px calc(30px + env(safe-area-inset-bottom))}
+section{display:none}section.on{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{position:relative;border-radius:18px;overflow:hidden;background:#0e1430;border:3px solid var(--gold);box-shadow:0 0 0 3px #1a1200,0 0 28px rgba(242,207,107,.25);transition:transform .15s,box-shadow .15s;text-decoration:none;color:inherit;display:block}
+.card:hover,.card:active{transform:translateY(-4px) scale(1.02);box-shadow:0 0 0 3px #1a1200,0 0 36px rgba(242,207,107,.6)}
+.card .pic{height:170px;background:#111 center/cover no-repeat;position:relative}
+.card .pic:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,#0e1430)}
+.card .body{padding:12px 14px 16px}
+.card h2{margin:0 0 4px;font-size:22px;letter-spacing:.04em}
+.card p{margin:0 0 12px;color:#c5cdee;font-size:14px;line-height:1.35}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.tags i{font-style:normal;font-size:11px;font-weight:900;letter-spacing:.1em;padding:3px 8px;border-radius:99px;background:rgba(93,183,255,.15);border:1px solid rgba(93,183,255,.5);color:#bfe3ff}
+.play{display:block;text-align:center;padding:13px;border-radius:12px;background:linear-gradient(#ff5468,#c91f3a);font-weight:900;letter-spacing:.2em;box-shadow:0 4px 0 #6d0f20}
+.soon{border-color:#34406d;box-shadow:none;opacity:.8}.soon .pic{display:flex;align-items:center;justify-content:center;font-size:54px;background:#0b1024}
+.soon .play{background:#27325e;box-shadow:none;color:#8b97c7}
+.box{background:rgba(255,255,255,.05);border:2px solid rgba(255,255,255,.12);border-radius:16px;padding:16px;line-height:1.5;color:#d6ddf7}
+.box h3{margin:0 0 6px;color:var(--gold);letter-spacing:.1em}
+footer{text-align:center;color:#6e7aa8;font-size:12px;padding:0 0 24px}
+</style></head><body>
+<header><h1>MAJIK <b>GAMES</b></h1><div class="sub">FREE GAMES &middot; PLAY RIGHT HERE</div></header>
+<nav><button class="on" data-t="games">GAMES</button><button data-t="about">ABOUT</button></nav>
+<main>
+<section id="games" class="on"><div class="grid">
+<a class="card" href="https://mikemurphy42.github.io/left-for-food/">
+ <div class="pic" style="background-image:url(https://mikemurphy42.github.io/left-for-food/art/menu_background.webp)"></div>
+ <div class="body"><div class="tags"><i>ZOMBIES</i><i>SURVIVE</i><i>PHONE + PC</i></div>
+ <h2>Left for Food</h2><p>The buses left without you. Gather zombie goo, fight off the night with magic and floating knives, and survive the wave. Plays on your phone or computer.</p><span class="play">PLAY</span></div>
+</a>
+<div class="card soon"><div class="pic">&#10024;</div><div class="body"><h2>More games coming</h2><p>New games will show up here. Check back soon!</p><span class="play">SOON</span></div></div>
+</div></section>
+<section id="about"><div class="box"><h3>ABOUT MAJIK GAMES</h3>Free games made by Mike. No ads, no sign-ups, nothing to buy. Every game saves in your own browser, so use the same device and browser to keep your progress.<br><br>Tip: on a phone, tap Share and choose Add to Home Screen to get a game icon.</div></section>
+</main>
+<footer>&copy; MAJIK GAMES</footer>
+<script>
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button,section').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.getElementById(b.dataset.t).classList.add('on');try{history.replaceState(null,'','#'+b.dataset.t)}catch(e){}});
+if(location.hash==='#about')document.querySelector('nav button[data-t=about]').click();
+</script></body></html>
