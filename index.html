@@ -1,7 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>MAJIK GAMES</title>
+<title>MAJIK GAMES - Free games</title>
+<meta name="description" content="Free browser games by Mike. Play right here on your phone or computer. No ads, no sign-ups.">
+<meta name="theme-color" content="#070a14">
+<meta property="og:title" content="MAJIK GAMES"><meta property="og:description" content="Free games. Play right here on your phone or computer."><meta property="og:image" content="art/hero.webp">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
 :root{--bg:#070a14;--gold:#f2cf6b;--blue:#5db7ff;--ink:#eef2ff;--dim:#9aa6cf}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at 50% -10%,#1b2a5e 0,#0a0f22 45%,#05070d 100%) fixed;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
@@ -9,7 +13,7 @@ header{text-align:center;padding:calc(18px + env(safe-area-inset-top)) 12px 6px}
 h1{margin:0;font-size:clamp(34px,9vw,64px);letter-spacing:.08em;font-weight:900;color:#fff;text-shadow:0 3px 0 #1d3a8a,0 0 24px rgba(93,183,255,.55)}
 h1 b{color:var(--gold);text-shadow:0 3px 0 #7a5a10,0 0 24px rgba(242,207,107,.55)}
 .sub{color:var(--dim);font-size:13px;letter-spacing:.22em;margin-top:4px}
-nav{display:flex;justify-content:center;gap:8px;padding:12px 10px;position:sticky;top:0;z-index:5;background:linear-gradient(#070a14,rgba(7,10,20,.85))}
+nav{display:flex;margin-top:0;justify-content:center;gap:8px;padding:12px 10px;position:sticky;top:0;z-index:5;background:linear-gradient(#070a14,rgba(7,10,20,.85))}
 nav button{flex:0 1 150px;min-height:44px;border-radius:12px;border:2px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#c9d3f5;font-weight:900;letter-spacing:.12em;font-size:13px}
 nav button.on{background:linear-gradient(#ffd966,#d09a1c);color:#2a1a00;border-color:#fff3c4;box-shadow:0 0 18px rgba(242,207,107,.5)}
 main{max-width:980px;margin:0 auto;padding:6px 14px calc(30px + env(safe-area-inset-bottom))}
@@ -29,22 +33,53 @@ section{display:none}section.on{display:block}
 .box{background:rgba(255,255,255,.05);border:2px solid rgba(255,255,255,.12);border-radius:16px;padding:16px;line-height:1.5;color:#d6ddf7}
 .box h3{margin:0 0 6px;color:var(--gold);letter-spacing:.1em}
 footer{text-align:center;color:#6e7aa8;font-size:12px;padding:0 0 24px}
+
+.hero{position:relative;overflow:hidden;min-height:clamp(250px,62vw,380px);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:calc(14px + env(safe-area-inset-top)) 12px 16px;border-bottom:3px solid var(--gold);box-shadow:0 6px 30px rgba(0,0,0,.6)}
+.hero:before{content:"";position:absolute;inset:0;background:url(art/hero.webp) center 30%/cover;filter:saturate(1.15) brightness(.8);transform:scale(1.04);animation:pan 24s ease-in-out infinite alternate}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(7,10,20,.15),rgba(7,10,20,.35) 55%,#070a14 100%)}
+@keyframes pan{to{transform:scale(1.12) translateX(-2%)}}
+#fx{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.hero>*:not(#fx){position:relative;z-index:2}
+.mascot{position:relative;width:150px;height:120px;margin-bottom:-4px;animation:bob 3.2s ease-in-out infinite}
+.mascot .body{position:absolute;left:27px;top:46px;width:96px;image-rendering:auto;filter:drop-shadow(0 4px 0 rgba(0,0,0,.45))}
+.mascot .hood{position:absolute;left:28px;top:0;width:94px;filter:drop-shadow(0 4px 0 rgba(0,0,0,.45))}
+.orbit{position:absolute;left:50%;top:56px;width:0;height:0;animation:spin 5.5s linear infinite}
+.orbit img{position:absolute;width:20px;left:-10px;top:-60px;transform-origin:10px 60px;filter:drop-shadow(0 0 6px #9fd6ff)}
+.orbit img:nth-child(1){transform:rotate(0)}.orbit img:nth-child(2){transform:rotate(90deg)}.orbit img:nth-child(3){transform:rotate(180deg)}.orbit img:nth-child(4){transform:rotate(270deg)}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes bob{50%{transform:translateY(-7px)}}
+.hero h1{margin-top:2px}
+.badge{position:absolute;top:10px;right:10px;z-index:3;background:linear-gradient(#ff5468,#c91f3a);font-weight:900;font-size:11px;letter-spacing:.14em;padding:5px 10px;border-radius:99px;box-shadow:0 2px 0 #6d0f20}
+.card.fresh .pic:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.22) 50%,transparent 60%);transform:translateX(-120%);animation:shine 4.5s ease-in-out infinite}
+@keyframes shine{60%,100%{transform:translateX(120%)}}
+.card.soon .pic{background:radial-gradient(circle at 50% 60%,#1b2a5e,#0b1024 70%)}
+.card.soon .pic img{width:64px;opacity:.9;animation:bob 3s ease-in-out infinite;filter:drop-shadow(0 0 12px rgba(242,207,107,.6))}
+.row{display:flex;justify-content:center;gap:18px;margin:18px 0 4px;color:#8b97c7;font-size:12px;letter-spacing:.12em;flex-wrap:wrap}
+.row span{display:flex;align-items:center;gap:6px}.row b{color:var(--gold)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body>
-<header><h1>MAJIK <b>GAMES</b></h1><div class="sub">FREE GAMES &middot; PLAY RIGHT HERE</div></header>
+<header class="hero"><canvas id="fx"></canvas>
+<div class="mascot"><div class="orbit"><img src="art/blade_0.webp" alt=""><img src="art/blade_1.webp" alt=""><img src="art/blade_2.webp" alt=""><img src="art/blade_3.webp" alt=""></div><img class="body" src="art/body_f.webp" alt=""><img class="hood" src="art/hood_f.webp" alt=""></div>
+<h1>MAJIK <b>GAMES</b></h1><div class="sub">FREE GAMES &middot; PLAY RIGHT HERE</div></header>
 <nav><button class="on" data-t="games">GAMES</button><button data-t="about">ABOUT</button></nav>
 <main>
 <section id="games" class="on"><div class="grid">
-<a class="card" href="https://mikemurphy42.github.io/left-for-food/">
- <div class="pic" style="background-image:url(https://mikemurphy42.github.io/left-for-food/art/menu_background.webp)"></div>
+<a class="card fresh" href="https://mikemurphy42.github.io/left-for-food/"><span class="badge">NEW</span>
+ <div class="pic" style="background-image:url(art/hero.webp)"></div>
  <div class="body"><div class="tags"><i>ZOMBIES</i><i>SURVIVE</i><i>PHONE + PC</i></div>
  <h2>Left for Food</h2><p>The buses left without you. Gather zombie goo, fight off the night with magic and floating knives, and survive the wave. Plays on your phone or computer.</p><span class="play">PLAY</span></div>
 </a>
-<div class="card soon"><div class="pic">&#10024;</div><div class="body"><h2>More games coming</h2><p>New games will show up here. Check back soon!</p><span class="play">SOON</span></div></div>
-</div></section>
+<div class="card soon"><div class="pic"><img src="art/i_gem.webp" alt=""></div><div class="body"><h2>More games coming</h2><p>New games will show up here. Check back soon!</p><span class="play">SOON</span></div></div>
+</div>
+<div class="row"><span><b>&#9679;</b> NO ADS</span><span><b>&#9679;</b> NO SIGN-UP</span><span><b>&#9679;</b> PHONE + PC</span></div></section>
 <section id="about"><div class="box"><h3>ABOUT MAJIK GAMES</h3>Free games made by Mike. No ads, no sign-ups, nothing to buy. Every game saves in your own browser, so use the same device and browser to keep your progress.<br><br>Tip: on a phone, tap Share and choose Add to Home Screen to get a game icon.</div></section>
 </main>
 <footer>&copy; MAJIK GAMES</footer>
 <script>
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button,section').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.getElementById(b.dataset.t).classList.add('on');try{history.replaceState(null,'','#'+b.dataset.t)}catch(e){}});
 if(location.hash==='#about')document.querySelector('nav button[data-t=about]').click();
+
+(function(){const c=document.getElementById('fx'),x=c.getContext('2d');let w,h,P=[];function rs(){const r=c.getBoundingClientRect();w=c.width=r.width;h=c.height=r.height}rs();addEventListener('resize',rs);
+for(let i=0;i<34;i++)P.push({x:Math.random(),y:Math.random(),s:.4+Math.random()*1.6,v:.02+Math.random()*.05,p:Math.random()*6});
+function f(t){x.clearRect(0,0,w,h);for(const p of P){p.y-=p.v*.01;if(p.y<0){p.y=1;p.x=Math.random()}const a=.35+.35*Math.sin(t/600+p.p);x.fillStyle=(p.s>1.2?'rgba(120,255,140,':'rgba(255,214,102,')+a+')';x.beginPath();x.arc(p.x*w+Math.sin(t/900+p.p)*6,p.y*h,p.s,0,6.3);x.fill()}requestAnimationFrame(f)}
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)requestAnimationFrame(f)})();
 </script></body></html>
