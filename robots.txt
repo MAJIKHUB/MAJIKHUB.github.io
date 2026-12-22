@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://majikhub.github.io/sitemap.xml
