@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>MAJIK GAMES - Free games</title>
+<title>MAJIK HUB - Free games</title>
 <meta name="description" content="Free browser games by Mike. Play right here on your phone or computer. No ads, no sign-ups.">
 <meta name="theme-color" content="#070a14">
-<meta property="og:title" content="MAJIK GAMES"><meta property="og:description" content="Free games. Play right here on your phone or computer."><meta property="og:image" content="art/hero.webp">
+<meta property="og:title" content="MAJIK HUB"><meta property="og:description" content="Free games. Play right here on your phone or computer."><meta property="og:image" content="art/hero.webp">
 <link rel="canonical" href="https://majikhub.github.io/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
@@ -60,10 +60,15 @@ footer{text-align:center;color:#6e7aa8;font-size:12px;padding:0 0 24px}
 </style></head><body>
 <header class="hero"><canvas id="fx"></canvas>
 <div class="mascot"><div class="orbit"><img src="art/blade_0.webp" alt=""><img src="art/blade_1.webp" alt=""><img src="art/blade_2.webp" alt=""><img src="art/blade_3.webp" alt=""></div><img class="body" src="art/body_f.webp" alt=""><img class="hood" src="art/hood_f.webp" alt=""></div>
-<h1 style="margin:0"><img src="art/majik_logo.webp" alt="MAJIK GAMES" style="max-width:min(380px,80vw);height:auto;display:block;margin:0 auto"></h1><div class="sub">FREE GAMES &middot; PLAY RIGHT HERE</div></header>
+<h1 style="margin:0"><img src="art/majik_hub_logo.webp" alt="MAJIK HUB" style="max-width:min(380px,80vw);height:auto;display:block;margin:0 auto"></h1><div class="sub">FREE GAMES &middot; PLAY RIGHT HERE</div></header>
 <nav><button class="on" data-t="games">GAMES</button><button data-t="about">ABOUT</button></nav>
 <main>
 <section id="games" class="on"><div class="grid">
+<a class="card fresh" href="bonk-castle/"><span class="badge">NEW</span>
+ <div class="pic" style="background-image:url(art/bonk_castle.jpg);background-size:cover;background-position:center"></div>
+ <div class="body"><div class="tags"><i>CASTLE DEFENSE</i><i>MAGIC</i><i>SPLIT SCREEN</i></div>
+ <h2>Bonk Castle</h2><p>Defend your castle from waves of goblins, zombies and ogres. Grab loot, gear up and hire a magic army. Up to 4 players on one screen. Test version.</p><span class="play">PLAY</span></div>
+</a>
 <a class="card fresh" href="system-farm/"><span class="badge">NEW</span>
  <div class="pic" style="background-image:url(art/system_farm.jpg);background-size:cover;background-position:center"></div>
  <div class="body"><div class="tags"><i>FARMING</i><i>MAGIC</i><i>CO-OP</i></div>
@@ -92,9 +97,9 @@ footer{text-align:center;color:#6e7aa8;font-size:12px;padding:0 0 24px}
 <div class="card soon"><div class="pic"><img src="art/i_gem.webp" alt=""></div><div class="body"><h2>More games coming</h2><p>New games will show up here. Check back soon!</p><span class="play">SOON</span></div></div>
 </div>
 <div class="row"><span><b>&#9679;</b> NO ADS</span><span><b>&#9679;</b> NO SIGN-UP</span><span><b>&#9679;</b> PHONE + PC</span></div></section>
-<section id="about"><div class="box"><h3>ABOUT MAJIK GAMES</h3>Free games made by Mike. No ads, no sign-ups, nothing to buy. Every game saves in your own browser, so use the same device and browser to keep your progress.<br><br>Tip: on a phone, tap Share and choose Add to Home Screen to get a game icon.</div></section>
+<section id="about"><div class="box"><h3>ABOUT MAJIK HUB</h3>Free games made by Mike. No ads, no sign-ups, nothing to buy. Every game saves in your own browser, so use the same device and browser to keep your progress.<br><br>Tip: on a phone, tap Share and choose Add to Home Screen to get a game icon.</div></section>
 </main>
-<footer>&copy; MAJIK GAMES</footer>
+<footer>&copy; MAJIK HUB</footer>
 <script>
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button,section').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.getElementById(b.dataset.t).classList.add('on');try{history.replaceState(null,'','#'+b.dataset.t)}catch(e){}});
 if(location.hash==='#about')document.querySelector('nav button[data-t=about]').click();
