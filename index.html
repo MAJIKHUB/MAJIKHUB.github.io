@@ -122,9 +122,10 @@ dialog .x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;ba
 </main>
 <dialog id="dl" aria-labelledby="dlh"><button class="x" aria-label="Close">&times;</button>
 <img src="art/castle_defense_icon.png" alt="" width="84" height="84"><h2 id="dlh" tabindex="-1" autofocus style="outline:0">Castle Defense</h2>
-<div data-s="pick"><p>Which phone do you have?</p><button class="play" data-go="agree">ANDROID</button><button class="play alt" data-go="apple">IPHONE</button></div>
-<div data-s="agree" hidden><p>Version 0.1 &middot; 37 MB &middot; Android 7 or newer</p><ul><li>It's free.</li><li>You may not sell it.</li><li>Please share this page, not the file.</li><li>It's an early test, so expect some bugs.</li></ul><button class="play" id="ok">I AGREE, DOWNLOAD</button><button class="play alt" data-go="pick">BACK</button></div>
-<div data-s="done" hidden><p><b>Your download is starting.</b></p><ol><li>Open the file when it's done.</li><li>Your phone may ask to allow apps from your browser, because this isn't from the Play Store. Say yes only if you trust this site.</li><li>Tap Install, then Open.</li></ol><p><a href="castle-defense/CastleDefense-0.1.apk" download>Nothing happened? Tap here.</a></p><button class="play alt" data-close>CLOSE</button></div>
+<div data-s="pick"><p>Which phone do you have?</p><button class="play" data-go="agree">ANDROID</button><button class="play alt" data-go="apple">IPHONE</button><button class="play alt" data-go="old">OLDER VERSIONS</button></div>
+<div data-s="old" hidden><p>An old version is its own app with its own save. It sits next to the new one and never touches it. It starts as a new game, and you can delete it any time.</p><p><a href="castle-defense/old/CastleDefense-OLD-0.1.apk" download>Castle Defense OLD 0.1</a> &middot; 37 MB &middot; 29 December 2026</p><button class="play alt" data-go="pick">BACK</button></div>
+<div data-s="agree" hidden><p>Version 0.2 &middot; 37 MB &middot; Android 7 or newer</p><p><b>What is new</b></p><ul><li>Much more to choose for your character, and a color for every armor piece.</li><li>Better auto aim: off, low or high.</li><li>One WAYS button for all six ways of your magic.</li><li>Any open menu stops the game for everybody.</li><li>Looks for a new version once a day, and keeps copies of your save.</li></ul><p><b>Have the game already?</b> Do not delete it. Install this one over it, and your save stays.</p><ul><li>It's free.</li><li>You may not sell it.</li><li>Please share this page, not the file.</li><li>It's an early test, so expect some bugs.</li></ul><button class="play" id="ok">I AGREE, DOWNLOAD</button><button class="play alt" data-go="pick">BACK</button></div>
+<div data-s="done" hidden><p><b>Your download is starting.</b></p><ol><li>Open the file when it's done.</li><li>Your phone may ask to allow apps from your browser, because this isn't from the Play Store. Say yes only if you trust this site.</li><li>Tap Install or Update, then Open. Do not delete an older one first: your save would be gone.</li></ol><p><a href="castle-defense/CastleDefense-0.2.apk" download>Nothing happened? Tap here.</a></p><button class="play alt" data-close>CLOSE</button></div>
 <div data-s="apple" hidden><p><b>The iPhone version isn't ready yet.</b><br>Android comes first. The iPhone link will show up right here.</p><button class="play alt" data-go="pick">BACK</button></div>
 </dialog>
 <footer>&copy; MAJIK HUB</footer>
@@ -137,7 +138,7 @@ for(let i=0;i<34;i++)P.push({x:Math.random(),y:Math.random(),s:.4+Math.random()*
 function f(t){x.clearRect(0,0,w,h);for(const p of P){p.y-=p.v*.01;if(p.y<0){p.y=1;p.x=Math.random()}const a=.35+.35*Math.sin(t/600+p.p);x.fillStyle=(p.s>1.2?'rgba(120,255,140,':'rgba(255,214,102,')+a+')';x.beginPath();x.arc(p.x*w+Math.sin(t/900+p.p)*6,p.y*h,p.s,0,6.3);x.fill()}requestAnimationFrame(f)}
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)requestAnimationFrame(f)})();
 
-(function(){const d=document.getElementById('dl'),f='castle-defense/CastleDefense-0.1.apk';
+(function(){const d=document.getElementById('dl'),f='castle-defense/CastleDefense-0.2.apk';
 function go(s){d.querySelectorAll('[data-s]').forEach(e=>e.hidden=e.dataset.s!==s)}
 function open(){go('pick');if(!d.open)d.showModal()}
 document.getElementById('cd').onclick=e=>{e.preventDefault();open()};
