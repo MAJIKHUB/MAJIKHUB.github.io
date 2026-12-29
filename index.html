@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>MAJIK HUB - Free games</title>
-<meta name="description" content="Free browser games by Mike. Play right here on your phone or computer. No ads, no sign-ups.">
+<meta name="description" content="Free games by Mike. Play right here or download the app. No ads, no sign-ups.">
 <meta name="theme-color" content="#070a14">
 <meta property="og:title" content="MAJIK HUB"><meta property="og:description" content="Free games. Play right here on your phone or computer."><meta property="og:image" content="art/hero.webp">
 <link rel="canonical" href="https://majikhub.github.io/">
@@ -62,55 +62,61 @@ dialog::backdrop{background:rgba(3,5,12,.8)}dialog img{border-radius:20px}dialog
 dialog ul,dialog ol{text-align:left;color:#d6ddf7;line-height:1.5;margin:0 0 16px;padding-left:24px}dialog a{color:var(--gold)}
 dialog .play{width:100%;border:0;color:#fff;font:900 16px system-ui,sans-serif;letter-spacing:.12em;min-height:50px;margin:0 0 12px;cursor:pointer}dialog .alt{background:#27325e;box-shadow:0 4px 0 #141b3a}
 dialog .x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:none;color:#c9d3f5;font-size:28px;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:4px 0 10px}.chips button{min-height:44px;padding:0 16px;border-radius:99px;border:2px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#c9d3f5;font:900 13px system-ui,sans-serif;letter-spacing:.08em;cursor:pointer}.chips.small button{font-size:12px;padding:0 13px}.chips button.on{background:var(--gold);border-color:#fff3c4;color:#2a1a00}
+.gh{margin:22px 2px 12px;color:var(--gold);letter-spacing:.08em;font-size:20px}.gh small{display:block;color:var(--dim);font-size:13px;letter-spacing:0;font-weight:500;margin-top:2px}.badge.web{background:linear-gradient(#35b46a,#1f7f47);box-shadow:0 2px 0 #0f4526}.badge.dlb{background:linear-gradient(#5db7ff,#2569c4);box-shadow:0 2px 0 #123a73}.soonw{margin-top:22px}#none{text-align:center;color:#d6ddf7;padding:24px}.card[hidden],.group[hidden]{display:none}
 </style></head><body>
 <header class="hero"><canvas id="fx"></canvas>
 <div class="mascot"><div class="orbit"><img src="art/blade_0.webp" alt=""><img src="art/blade_1.webp" alt=""><img src="art/blade_2.webp" alt=""><img src="art/blade_3.webp" alt=""></div><img class="body" src="art/body_f.webp" alt=""><img class="hood" src="art/hood_f.webp" alt=""></div>
 <h1 style="margin:0"><img src="art/majik_hub_logo.webp" alt="MAJIK HUB" style="max-width:min(380px,80vw);height:auto;display:block;margin:0 auto"></h1><div class="sub">FREE GAMES &middot; PLAY HERE OR GET THE APP</div></header>
 <nav><button class="on" data-t="games">GAMES</button><button data-t="about">ABOUT</button></nav>
 <main>
-<section id="games" class="on"><div class="grid">
-<a class="card fresh" id="cd" href="#castle-defense"><span class="badge">NEW APP</span>
- <div class="pic" style="background-image:url(art/castle_defense.jpg);background-size:cover;background-position:center"></div>
- <div class="body"><div class="tags"><i>MAGIC</i><i>CASTLE</i><i>PHONE APP</i></div>
- <h2>Castle Defense</h2><p>Be a wizard, throw fireballs and lightning, and keep your town safe. Starts easy, then you earn new powers. Early test version.</p><span class="play">GET THE APP</span></div>
-</a>
-<a class="card fresh" href="mana-town/"><span class="badge">NEW</span>
+<section id="games" class="on"><div class="chips" id="kinds" role="group" aria-label="How to play"><button class="on" data-k="all">ALL</button><button data-k="web">PLAY NOW</button><button data-k="dl">DOWNLOAD</button></div>
+<div class="chips small" id="genres" role="group" aria-label="Genre"><button class="on" data-g="all">ANY GENRE</button><button data-g="castle">CASTLE DEFENSE</button><button data-g="survival">SURVIVAL</button><button data-g="shooter">SHOOTER</button><button data-g="farming">FARMING</button><button data-g="action">ACTION</button></div>
+<div class="group"><h3 class="gh">PLAY NOW <small>No download. Runs in your browser.</small></h3><div class="grid">
+<a class="card fresh" data-g="action" data-k="web" href="mana-town/"><span class="badge web">PLAY NOW</span>
  <div class="pic" style="background-image:url(art/mana_town.jpg);background-size:cover;background-position:center"></div>
  <div class="body"><div class="tags"><i>DESTRUCTION</i><i>MAGIC</i><i>SPLIT SCREEN</i></div>
  <h2>Mana Town</h2><p>A town you can blow apart. Crack the ground, melt walls, slam from the sky. Up to 4 players on one screen. Early test version.</p><span class="play">PLAY</span></div>
 </a>
-<a class="card fresh" href="bonk-castle/"><span class="badge">NEW</span>
+<a class="card fresh" data-g="castle" data-k="web" href="bonk-castle/"><span class="badge web">PLAY NOW</span>
  <div class="pic" style="background-image:url(art/bonk_castle.jpg);background-size:cover;background-position:center"></div>
  <div class="body"><div class="tags"><i>CASTLE DEFENSE</i><i>MAGIC</i><i>SPLIT SCREEN</i></div>
  <h2>Bonk Castle</h2><p>Defend your castle from waves of goblins, zombies and ogres. Grab loot, gear up and hire a magic army. Up to 4 players on one screen. Test version.</p><span class="play">PLAY</span></div>
 </a>
-<a class="card fresh" href="system-farm/"><span class="badge">NEW</span>
+<a class="card fresh" data-g="farming" data-k="web" href="system-farm/"><span class="badge web">PLAY NOW</span>
  <div class="pic" style="background-image:url(art/system_farm.jpg);background-size:cover;background-position:center"></div>
  <div class="body"><div class="tags"><i>FARMING</i><i>MAGIC</i><i>CO-OP</i></div>
  <h2>System Farm</h2><p>Grow a magic farm by day and guard it at night. Raise animals, cook, fish, explore the cave and make friends in the village. Up to 4 players on one screen with controllers. Test version.</p><span class="play">PLAY</span></div>
 </a>
-<a class="card fresh" href="https://mikemurphy42.github.io/topdown-shooter/"><span class="badge">NEW</span>
+<a class="card fresh" data-g="shooter" data-k="web" href="https://mikemurphy42.github.io/topdown-shooter/"><span class="badge web">PLAY NOW</span>
  <div class="pic" style="background-image:url(https://mikemurphy42.github.io/topdown-shooter/card.png)"></div>
  <div class="body"><div class="tags"><i>SHOOTER</i><i>ZOMBIES</i><i>PHONE + PC</i></div>
  <h2>Zombie Gun Run</h2><p>Clear each level, then pick a new gun or upgrade the one you have. Blow up barrels and beat a boss every 5 levels. Test version.</p><span class="play">PLAY</span></div>
 </a>
-<a class="card fresh" href="https://mikemurphy42.github.io/left-for-food/"><span class="badge">NEW</span>
+<a class="card fresh" data-g="survival" data-k="web" href="https://mikemurphy42.github.io/left-for-food/"><span class="badge web">PLAY NOW</span>
  <div class="pic" style="background-image:url(art/hero.webp)"></div>
  <div class="body"><div class="tags"><i>ZOMBIES</i><i>SURVIVE</i><i>PHONE + PC</i></div>
  <h2>Left for Food</h2><p>The buses left without you. Gather zombie goo, fight off the night with magic and floating knives, and survive the wave. Plays on your phone or computer.</p><span class="play">PLAY</span></div>
 </a>
-<a class="card fresh" href="https://mikemurphy42.github.io/vampire-hunter/"><span class="badge">NEW</span>
+<a class="card fresh" data-g="survival" data-k="web" href="https://mikemurphy42.github.io/vampire-hunter/"><span class="badge web">PLAY NOW</span>
  <div class="pic" style="background-image:url(art/vampire_hunter.webp);background-size:contain;background-repeat:no-repeat;background-position:center"></div>
  <div class="body"><div class="tags"><i>VAMPIRES</i><i>MAGIC</i><i>CO-OP</i></div>
  <h2>Vampire Hunter</h2><p>Cast magic, dash and survive hordes of vampires and zombies. Play alone or with friends using a room code. Test version.</p><span class="play">PLAY</span></div>
 </a>
-<a class="card fresh" href="https://mikemurphy42.github.io/left-for-food-godot/"><span class="badge">NEW</span>
+<a class="card fresh" data-g="survival" data-k="web" href="https://mikemurphy42.github.io/left-for-food-godot/"><span class="badge web">PLAY NOW</span>
  <div class="pic" style="background-image:url(art/lff_godot.webp);background-size:cover;background-position:center"></div>
  <div class="body"><div class="tags"><i>ZOMBIES</i><i>MAGIC</i><i>STORY</i></div>
  <h2>Left for Food: Godot Edition</h2><p>The full zombie survival game rebuilt in Godot. Story mode with endings, 50+ spells, fusions and a destructible city. Test version.</p><span class="play">PLAY</span></div>
 </a>
-<div class="card soon"><div class="pic"><img src="art/i_gem.webp" alt=""></div><div class="body"><h2>More games coming</h2><p>New games will show up here. Check back soon!</p><span class="play">SOON</span></div></div>
-</div>
+</div></div>
+<div class="group"><h3 class="gh">DOWNLOAD NEEDED <small>Installs on your phone like an app.</small></h3><div class="grid">
+<a class="card fresh" data-g="castle" data-k="dl" id="cd" href="#castle-defense"><span class="badge dlb">DOWNLOAD</span>
+ <div class="pic" style="background-image:url(art/castle_defense.jpg);background-size:cover;background-position:center"></div>
+ <div class="body"><div class="tags"><i>MAGIC</i><i>CASTLE</i><i>PHONE APP</i></div>
+ <h2>Castle Defense</h2><p>Be a wizard, throw fireballs and lightning, and keep your town safe. Starts easy, then you earn new powers. Early test version.</p><span class="play">GET THE APP</span></div>
+</a>
+</div></div>
+<p id="none" hidden>No games here yet. Try another genre.</p><div class="group soonw"><div class="grid"><div class="card soon"><div class="pic"><img src="art/i_gem.webp" alt=""></div><div class="body"><h2>More games coming</h2><p>New games will show up here. Check back soon!</p><span class="play">SOON</span></div></div></div></div>
 <div class="row"><span><b>&#9679;</b> NO ADS</span><span><b>&#9679;</b> NO SIGN-UP</span><span><b>&#9679;</b> PHONE + PC</span></div></section>
 <section id="about"><div class="box"><h3>ABOUT MAJIK HUB</h3>Free games made by Mike. No ads, no sign-ups, nothing to buy. Browser games save in your own browser, so use the same device and browser to keep your progress.<br><br>Tip: on a phone, tap Share and choose Add to Home Screen to get a game icon.</div></section>
 </main>
@@ -140,4 +146,11 @@ d.querySelectorAll('.x,[data-close]').forEach(b=>b.onclick=()=>d.close());
 d.onclick=e=>{if(e.target===d)d.close()};
 document.getElementById('ok').onclick=()=>{const a=document.createElement('a');a.href=f;a.download='';document.body.appendChild(a);a.click();a.remove();go('done')};
 if(location.hash==='#castle-defense')open()})();
+
+(function(){const s={k:"all",g:"all"},cs=[...document.querySelectorAll(".card[data-g]")];
+function run(){cs.forEach(c=>c.hidden=!((s.k==="all"||c.dataset.k===s.k)&&(s.g==="all"||c.dataset.g===s.g)));
+document.querySelectorAll(".group:not(.soonw)").forEach(e=>e.hidden=!e.querySelector(".card:not([hidden])"));
+document.getElementById("none").hidden=cs.some(c=>!c.hidden);document.querySelector(".soonw").hidden=s.k!=="all"||s.g!=="all";
+document.querySelectorAll(".chips button").forEach(b=>{const o=b.dataset.k?s.k===b.dataset.k:s.g===b.dataset.g;b.classList.toggle("on",o);b.setAttribute("aria-pressed",o)})}
+document.querySelectorAll(".chips button").forEach(b=>b.onclick=()=>{if(b.dataset.k)s.k=b.dataset.k;else s.g=b.dataset.g;run()});run()})();
 </script></body></html>
