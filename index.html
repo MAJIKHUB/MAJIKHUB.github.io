@@ -57,13 +57,23 @@ footer{text-align:center;color:#6e7aa8;font-size:12px;padding:0 0 24px}
 .row{display:flex;justify-content:center;gap:18px;margin:18px 0 4px;color:#8b97c7;font-size:12px;letter-spacing:.12em;flex-wrap:wrap}
 .row span{display:flex;align-items:center;gap:6px}.row b{color:var(--gold)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+dialog{width:min(400px,92vw);max-height:92vh;overflow:auto;border:3px solid var(--gold);border-radius:20px;background:#0e1430;color:var(--ink);padding:22px 18px;text-align:center;box-shadow:0 0 40px rgba(242,207,107,.35)}
+dialog::backdrop{background:rgba(3,5,12,.8)}dialog img{border-radius:20px}dialog h2{margin:8px 0 2px;font-size:26px}dialog p{color:#d6ddf7;line-height:1.45;margin:8px 0 14px}
+dialog ul,dialog ol{text-align:left;color:#d6ddf7;line-height:1.5;margin:0 0 16px;padding-left:24px}dialog a{color:var(--gold)}
+dialog .play{width:100%;border:0;color:#fff;font:900 16px system-ui,sans-serif;letter-spacing:.12em;min-height:50px;margin:0 0 12px;cursor:pointer}dialog .alt{background:#27325e;box-shadow:0 4px 0 #141b3a}
+dialog .x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:none;color:#c9d3f5;font-size:28px;cursor:pointer}
 </style></head><body>
 <header class="hero"><canvas id="fx"></canvas>
 <div class="mascot"><div class="orbit"><img src="art/blade_0.webp" alt=""><img src="art/blade_1.webp" alt=""><img src="art/blade_2.webp" alt=""><img src="art/blade_3.webp" alt=""></div><img class="body" src="art/body_f.webp" alt=""><img class="hood" src="art/hood_f.webp" alt=""></div>
-<h1 style="margin:0"><img src="art/majik_hub_logo.webp" alt="MAJIK HUB" style="max-width:min(380px,80vw);height:auto;display:block;margin:0 auto"></h1><div class="sub">FREE GAMES &middot; PLAY RIGHT HERE</div></header>
+<h1 style="margin:0"><img src="art/majik_hub_logo.webp" alt="MAJIK HUB" style="max-width:min(380px,80vw);height:auto;display:block;margin:0 auto"></h1><div class="sub">FREE GAMES &middot; PLAY HERE OR GET THE APP</div></header>
 <nav><button class="on" data-t="games">GAMES</button><button data-t="about">ABOUT</button></nav>
 <main>
 <section id="games" class="on"><div class="grid">
+<a class="card fresh" id="cd" href="#castle-defense"><span class="badge">NEW APP</span>
+ <div class="pic" style="background-image:url(art/castle_defense.jpg);background-size:cover;background-position:center"></div>
+ <div class="body"><div class="tags"><i>MAGIC</i><i>CASTLE</i><i>PHONE APP</i></div>
+ <h2>Castle Defense</h2><p>Be a wizard, throw fireballs and lightning, and keep your town safe. Starts easy, then you earn new powers. Early test version.</p><span class="play">GET THE APP</span></div>
+</a>
 <a class="card fresh" href="mana-town/"><span class="badge">NEW</span>
  <div class="pic" style="background-image:url(art/mana_town.jpg);background-size:cover;background-position:center"></div>
  <div class="body"><div class="tags"><i>DESTRUCTION</i><i>MAGIC</i><i>SPLIT SCREEN</i></div>
@@ -102,8 +112,15 @@ footer{text-align:center;color:#6e7aa8;font-size:12px;padding:0 0 24px}
 <div class="card soon"><div class="pic"><img src="art/i_gem.webp" alt=""></div><div class="body"><h2>More games coming</h2><p>New games will show up here. Check back soon!</p><span class="play">SOON</span></div></div>
 </div>
 <div class="row"><span><b>&#9679;</b> NO ADS</span><span><b>&#9679;</b> NO SIGN-UP</span><span><b>&#9679;</b> PHONE + PC</span></div></section>
-<section id="about"><div class="box"><h3>ABOUT MAJIK HUB</h3>Free games made by Mike. No ads, no sign-ups, nothing to buy. Every game saves in your own browser, so use the same device and browser to keep your progress.<br><br>Tip: on a phone, tap Share and choose Add to Home Screen to get a game icon.</div></section>
+<section id="about"><div class="box"><h3>ABOUT MAJIK HUB</h3>Free games made by Mike. No ads, no sign-ups, nothing to buy. Browser games save in your own browser, so use the same device and browser to keep your progress.<br><br>Tip: on a phone, tap Share and choose Add to Home Screen to get a game icon.</div></section>
 </main>
+<dialog id="dl" aria-labelledby="dlh"><button class="x" aria-label="Close">&times;</button>
+<img src="art/castle_defense_icon.png" alt="" width="84" height="84"><h2 id="dlh" tabindex="-1" autofocus style="outline:0">Castle Defense</h2>
+<div data-s="pick"><p>Which phone do you have?</p><button class="play" data-go="agree">ANDROID</button><button class="play alt" data-go="apple">IPHONE</button></div>
+<div data-s="agree" hidden><p>Version 0.1 &middot; 37 MB &middot; Android 7 or newer</p><ul><li>It's free.</li><li>You may not sell it.</li><li>Please share this page, not the file.</li><li>It's an early test, so expect some bugs.</li></ul><button class="play" id="ok">I AGREE, DOWNLOAD</button><button class="play alt" data-go="pick">BACK</button></div>
+<div data-s="done" hidden><p><b>Your download is starting.</b></p><ol><li>Open the file when it's done.</li><li>Your phone may ask to allow apps from your browser, because this isn't from the Play Store. Say yes only if you trust this site.</li><li>Tap Install, then Open.</li></ol><p><a href="castle-defense/CastleDefense-0.1.apk" download>Nothing happened? Tap here.</a></p><button class="play alt" data-close>CLOSE</button></div>
+<div data-s="apple" hidden><p><b>The iPhone version isn't ready yet.</b><br>Android comes first. The iPhone link will show up right here.</p><button class="play alt" data-go="pick">BACK</button></div>
+</dialog>
 <footer>&copy; MAJIK HUB</footer>
 <script>
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button,section').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.getElementById(b.dataset.t).classList.add('on');try{history.replaceState(null,'','#'+b.dataset.t)}catch(e){}});
@@ -113,4 +130,14 @@ if(location.hash==='#about')document.querySelector('nav button[data-t=about]').c
 for(let i=0;i<34;i++)P.push({x:Math.random(),y:Math.random(),s:.4+Math.random()*1.6,v:.02+Math.random()*.05,p:Math.random()*6});
 function f(t){x.clearRect(0,0,w,h);for(const p of P){p.y-=p.v*.01;if(p.y<0){p.y=1;p.x=Math.random()}const a=.35+.35*Math.sin(t/600+p.p);x.fillStyle=(p.s>1.2?'rgba(120,255,140,':'rgba(255,214,102,')+a+')';x.beginPath();x.arc(p.x*w+Math.sin(t/900+p.p)*6,p.y*h,p.s,0,6.3);x.fill()}requestAnimationFrame(f)}
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)requestAnimationFrame(f)})();
+
+(function(){const d=document.getElementById('dl'),f='castle-defense/CastleDefense-0.1.apk';
+function go(s){d.querySelectorAll('[data-s]').forEach(e=>e.hidden=e.dataset.s!==s)}
+function open(){go('pick');if(!d.open)d.showModal()}
+document.getElementById('cd').onclick=e=>{e.preventDefault();open()};
+d.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+d.querySelectorAll('.x,[data-close]').forEach(b=>b.onclick=()=>d.close());
+d.onclick=e=>{if(e.target===d)d.close()};
+document.getElementById('ok').onclick=()=>{const a=document.createElement('a');a.href=f;a.download='';document.body.appendChild(a);a.click();a.remove();go('done')};
+if(location.hash==='#castle-defense')open()})();
 </script></body></html>
