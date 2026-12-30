@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Emberfield - MAJIK HUB</title>
+<meta name="description" content="Emberfield: free action game for Windows. Start with bare fists, light a campfire, buy your power.">
+<link rel="icon" href="../favicon.svg"><style>
+*{box-sizing:border-box}body{margin:0;background:#17121f;color:#f3ecff;font:18px/1.5 system-ui,sans-serif}main{max-width:760px;margin:auto;padding:18px}
+img{width:100%;border-radius:16px;display:block}h1{color:#ffc857;font-size:40px;margin:18px 0 4px}a{color:#ffc857}
+button{width:100%;min-height:64px;border:0;border-radius:16px;background:#ffb53d;color:#241500;font:800 22px system-ui,sans-serif;cursor:pointer;margin:12px 0}button:disabled{background:#6b5a3a;color:#fff}button:focus-visible{outline:4px solid #fff}
+#bar{height:12px;border-radius:6px;background:#33283f;overflow:hidden}#bar i{display:block;height:100%;width:0;background:#ffc857}.box{background:#241b31;border-radius:16px;padding:14px 18px;margin:14px 0}dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}dt{font-weight:800;color:#ffc857}dd{margin:0}
+</style></head><body><main><p><a href="../">&larr; MAJIK HUB</a></p><img src="../art/emberfield.jpg" alt="A small wizard fights a huge golden beetle in a wheat field">
+<h1>Emberfield</h1><p>You start with bare fists. Win fights, sit by your campfire, buy your power on the skill tree, and take six lands back from the beetles.</p>
+<button id="go">DOWNLOAD FOR PC</button><div id="bar" hidden><i></i></div><p id="say" role="status">For Windows. This does not run on a phone.</p>
+<div class="box"><b>How to start it</b><ol><li>Right click the zip, choose Extract All.</li><li>Open the folder and double click Emberfield.</li><li>Windows may say it does not know this program, because it is not signed. Click More info, then Run anyway, only if you trust this site.</li></ol>Updating? Extract the new zip anywhere. Your saved game stays.</div>
+<div class="box"><dl><dt>WASD</dt><dd>walk</dd><dt>Left click</dt><dd>attack, hold for a big hit</dd><dt>Right click</dt><dd>dodge</dd><dt>C</dt><dd>campfire and skills</dd><dt>Q</dt><dd>change weapon</dd><dt>Space</dt><dd>jump, once you own it</dd><dt>E</dt><dd>spell, once you own it</dd><dt>Esc</dt><dd>menu</dd></dl></div>
+<p id="ver"></p></main><script>
+const $=i=>document.getElementById(i);let info;
+fetch('parts.json?'+Date.now()).then(r=>r.json()).then(j=>{info=j;$('ver').textContent='Version '+j.version+', '+Math.round(j.size/1e6)+' MB. Made with Godot Engine.';});
+$('go').onclick=async()=>{const b=$('go');if(!info)return;b.disabled=true;$('bar').hidden=false;let got=0;const all=[];
+try{for(const p of info.parts){const r=await fetch(p+'?v='+info.version);if(!r.ok)throw 0;const rd=r.body.getReader();for(;;){const{done,value}=await rd.read();if(done)break;all.push(value);got+=value.length;$('bar').firstChild.style.width=100*got/info.size+'%';$('say').textContent=Math.round(got/1e6)+' of '+Math.round(info.size/1e6)+' MB';}}
+if(got!==info.size)throw 0;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(all,{type:'application/zip'}));a.download='Emberfield-PC-'+info.version+'.zip';document.body.append(a);a.click();window.zipBlob=a.href;$('say').textContent='Done. The zip is in your Downloads folder.';}
+catch(e){$('say').textContent='The download stopped. Check your internet and press the button again.';}b.disabled=false;};
+</script></body></html>
